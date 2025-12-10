@@ -1,0 +1,15 @@
+Demo GIF Placeholder
+
+This file should be replaced with a demo.gif file showing:
+1. Upload page - selecting and uploading a CSV file
+2. Mapping page - showing auto-suggested mappings and manual mapping
+3. Preview page - showing validation errors and insert/update indicators
+4. Final upload - showing success message with counts
+5. Leads list - showing filtered and paginated results
+
+To create the demo:
+1. Record your screen while using the application
+2. Convert to GIF format
+3. Save as docs/demo.gif
+4. Keep file size reasonable (< 5MB recommended)
+

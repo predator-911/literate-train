@@ -1,0 +1,47 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * CodeIgniter
+ *
+ * An open source application development framework for PHP
+ *
+ * This content is released under the MIT License (MIT)
+ *
+ * Copyright (c) 2014-2019 British Columbia Institute of Technology
+ * Copyright (c) 2019-2023 CodeIgniter Foundation
+ *
+ * @package    CodeIgniter
+ * @author     CodeIgniter Dev Team
+ * @copyright  2019-2023 CodeIgniter Foundation
+ * @license    https://opensource.org/licenses/MIT	MIT License
+ * @link       https://codeigniter.com
+ * @since      Version 4.0.0
+ * @filesource
+ */
+
+// Refuse to run when called from web
+if (php_sapi_name() !== 'cli') {
+    exit('This script must be run from the command line.');
+}
+
+// Path constants
+define('ROOTPATH', realpath(__DIR__) . DIRECTORY_SEPARATOR);
+defined('FCPATH') || define('FCPATH', realpath(__DIR__ . DIRECTORY_SEPARATOR . 'public') . DIRECTORY_SEPARATOR);
+defined('APPPATH') || define('APPPATH', realpath(__DIR__ . DIRECTORY_SEPARATOR . 'app') . DIRECTORY_SEPARATOR);
+defined('WRITEPATH') || define('WRITEPATH', realpath(__DIR__ . DIRECTORY_SEPARATOR . 'writable') . DIRECTORY_SEPARATOR);
+defined('SYSTEMPATH') || define('SYSTEMPATH', realpath(__DIR__ . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'codeigniter4' . DIRECTORY_SEPARATOR . 'framework' . DIRECTORY_SEPARATOR . 'system') . DIRECTORY_SEPARATOR);
+defined('SYSTEMPATH') || define('SYSTEMPATH', realpath(__DIR__ . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'codeigniter4' . DIRECTORY_SEPARATOR . 'framework' . DIRECTORY_SEPARATOR . 'system') . DIRECTORY_SEPARATOR);
+
+// Load our paths config file
+require APPPATH . 'Config' . DIRECTORY_SEPARATOR . 'Paths.php';
+$paths = new Config\Paths();
+
+// Location of the framework bootstrap file.
+require rtrim($paths->systemDirectory, '\\/ ') . DIRECTORY_SEPARATOR . 'bootstrap.php';
+
+// Load environment settings from .env files into $_ENV
+$app = require rtrim($paths->systemDirectory, '\\/ ') . DIRECTORY_SEPARATOR . 'bootstrap.php';
+
+$app->run();
+

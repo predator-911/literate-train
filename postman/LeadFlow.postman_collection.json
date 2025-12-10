@@ -1,0 +1,225 @@
+{
+	"info": {
+		"_postman_id": "leadflow-manager-collection",
+		"name": "LeadFlow Manager API",
+		"description": "Complete API collection for LeadFlow Manager - CodeIgniter 4 application",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Leads",
+			"item": [
+				{
+					"name": "List Leads",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/leads?status=pending&enquiry_for=Samsung&agent_name=Ajay Singh&from_date=2024-01-01&to_date=2024-12-31&page=1&per_page=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "pending",
+									"description": "Filter by status: pending, approved, rejected"
+								},
+								{
+									"key": "enquiry_for",
+									"value": "Samsung",
+									"description": "Filter by enquiry_for"
+								},
+								{
+									"key": "agent_name",
+									"value": "Ajay Singh",
+									"description": "Filter by agent name"
+								},
+								{
+									"key": "from_date",
+									"value": "2024-01-01",
+									"description": "Filter from date (YYYY-MM-DD)"
+								},
+								{
+									"key": "to_date",
+									"value": "2024-12-31",
+									"description": "Filter to date (YYYY-MM-DD)"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number"
+								},
+								{
+									"key": "per_page",
+									"value": "20",
+									"description": "Items per page"
+								}
+							]
+						},
+						"description": "Get paginated list of leads with filters and sorting"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Lead",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customer_name\": \"Ramesh Kumar Updated\",\n    \"mobile_number\": \"9876543210\",\n    \"enquiry_for\": \"Samsung\",\n    \"status\": \"approved\",\n    \"rejection_reason\": null,\n    \"agent_id\": 101,\n    \"agent_name\": \"Ajay Singh\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"1"
+							]
+						},
+						"description": "Update a lead by ID. If status is rejected, rejection_reason is mandatory."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Lead - Rejected Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"rejected\",\n    \"rejection_reason\": \"Invalid customer details provided\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"1"
+							]
+						},
+						"description": "Update lead with rejected status (requires rejection_reason)"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Upload",
+			"item": [
+				{
+					"name": "Upload File",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": [],
+									"description": "Upload CSV/XLS/XLSX file"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"upload"
+							]
+						},
+						"description": "Upload a CSV/XLS/XLSX file and detect headers. Returns file_id, file_columns, system_fields, and suggested_mapping."
+					},
+					"response": []
+				},
+				{
+					"name": "Preview Mapping",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"file_id\": \"upload_1234567890_1234567890\",\n    \"mapping\": {\n        \"customer_name\": \"FullName\",\n        \"mobile_number\": \"MobNo\",\n        \"enquiry_for\": \"ProductInterest\",\n        \"status\": \"Stat\",\n        \"rejection_reason\": \"Notes\",\n        \"agent_id\": \"AID\",\n        \"agent_name\": \"Agent\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/preview",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"preview"
+							]
+						},
+						"description": "Preview parsed rows with validation. Returns rows with validation errors and indicates which leads will be updated vs inserted."
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Final",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"rows\": [\n        {\n            \"row_index\": 1,\n            \"mapped\": {\n                \"customer_name\": \"Ramesh Kumar\",\n                \"mobile_number\": \"9876543210\",\n                \"enquiry_for\": \"Samsung\",\n                \"status\": \"pending\",\n                \"rejection_reason\": null,\n                \"agent_id\": 101,\n                \"agent_name\": \"Ajay Singh\"\n            }\n        },\n        {\n            \"row_index\": 2,\n            \"mapped\": {\n                \"customer_name\": \"Priya Mehta\",\n                \"mobile_number\": \"9988776655\",\n                \"enquiry_for\": \"Apple\",\n                \"status\": \"approved\",\n                \"rejection_reason\": null,\n                \"agent_id\": 102,\n                \"agent_name\": \"Rohan\"\n            }\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/upload-final",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"upload-final"
+							]
+						},
+						"description": "Insert or update leads based on mobile_number. Returns summary with inserted_rows, updated_rows, and error_rows."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
+
